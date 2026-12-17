@@ -1,5 +1,6 @@
 package gui.guiFahrraederUndZubehoer;
    
+import business.Fahrrad;
 import business.FahrradModel;
 
 import javafx.event.*;
@@ -73,10 +74,12 @@ public class FahrraederUndZubehoerView {
     }
    
     public void zeigeFahrraederAn(){
-    		if(fahrraederModel.getFahrrad() != null){
-    			txtAnzeigeFahrraeder.setText(
-    				fahrraederModel.getFahrrad()
- 				.gibFahrradZurueck(' '));
+    		if(this.fahrraederModel.getFahreader().size() > 0){
+    			String text = "";
+    			for(Fahrrad fahrrad:fahrraederModel.getFahreader()) {
+    				text = text +fahrrad.gibFahrradZurueck(' ')+"\n";
+    			}
+    			txtAnzeigeFahrraeder.setText(text);
     		}
     		else{
     			zeigeInformationsfensterAn(

@@ -1,5 +1,6 @@
 package gui.guiFahrradBurgeramt;
 
+import business.Fahrrad;
 import business.FahrradModel;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -207,17 +208,16 @@ public class FahrradView {
 				fahrradControl.leseAusDatei("txt");
 			}
 		});
-		mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				fahrradControl.schreibeFahrraederInCsvDatei();
-			}
-		});
+		mnItmCsvExport.setOnAction(e-> fahrradControl.schreibeFahrraederInCsvDatei());
 	}
 
 	public void zeigeFahrraederAn() {
-		if (fahrradModel.getFahrrad() != null) {
-			txtAnzeige.setText(this.fahrradModel.getFahrrad().gibFahrradZurueck(' '));
+		if (this.fahrradModel.getFahreader().size() > 0) {
+			String text = "";
+			for(Fahrrad fahrrad : fahrradModel.getFahreader()) {
+				text = text +fahrrad.gibFahrradZurueck(' ')+"\n";
+			}
+			txtAnzeige.setText(text);
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde kein Fahrrad aufgenommen!");
 		}

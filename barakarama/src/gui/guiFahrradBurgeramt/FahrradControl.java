@@ -69,7 +69,7 @@ public class FahrradControl implements ObserverBaraka{
 	    		fahrradView.getTxtDamenHerrenKinder().getText().charAt(0),
 	    		fahrradView.getTxtGroessen().getText().split(";"));
 	    		
-	    		fahrradModel.setFahrrad(fahrrad);
+	    		fahrradModel.addFahrrad(fahrrad);
 	    		
 	    		fahrradView.zeigeInformationsfensterAn("Das Fahrrad wurde aufgenommen!");
 	       	}

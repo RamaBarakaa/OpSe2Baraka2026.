@@ -4,6 +4,7 @@ package business;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Vector;
 
 import fileCreatorsBaraka.ConcreteCreatorBaraka;
@@ -48,14 +49,15 @@ public class FahrradModel implements ObservableBaraka{
 		
 	}
 	
-	private Fahrrad fahrrad;
+	private ArrayList<Fahrrad> fahreader = new ArrayList<>();
 
-	public Fahrrad getFahrrad() {
-		return fahrrad;
+	
+
+	public ArrayList<Fahrrad> getFahreader() {
+		return fahreader;
 	}
-
-	public void setFahrrad(Fahrrad fahrrad) {
-		this.fahrrad = fahrrad;
+	public void addFahrrad(Fahrrad fahrrad) {
+		this.fahreader.add(fahrrad);
 		notifyObserverBaraka();
 	}
 	
@@ -65,11 +67,11 @@ public class FahrradModel implements ObservableBaraka{
 	      		ReaderProductBaraka productBaraka = creatorBaraka.factoryMethod();
 	      		
 	      			String[] zeile = productBaraka.leseAusdatei();
-	      			this.fahrrad = new Fahrrad(zeile[0], 
+	      			this.fahreader.add(new Fahrrad(zeile[0], 
 	      				zeile[1], 
 	      				zeile[2], 
 	      				zeile[3].charAt(0), 
-	      				zeile[4].split("_"));
+	      				zeile[4].split("_")));
 	      				productBaraka.schliesseDatei();
 	      				notifyObserverBaraka();
 	      				
@@ -80,11 +82,11 @@ public class FahrradModel implements ObservableBaraka{
    		ReaderProductBaraka productBaraka = creatorBaraka.factoryMethod();
 		
    			String[] zeile = productBaraka.leseAusdatei();
-   			this.fahrrad = new Fahrrad(zeile[0], 
-   				zeile[1], 
-   				zeile[2], 
-   				zeile[3].charAt(0), 
-   				zeile[4].split("_"));
+   			this.fahreader.add(new Fahrrad(zeile[0], 
+	      				zeile[1], 
+	      				zeile[2], 
+	      				zeile[3].charAt(0), 
+	      				zeile[4].split("_")));
    				productBaraka.schliesseDatei();
    				notifyObserverBaraka();
    				
@@ -93,7 +95,9 @@ public class FahrradModel implements ObservableBaraka{
 		public void schreibeFahrraederInCsvDatei() throws IOException {
 				BufferedWriter aus 
 					= new BufferedWriter(new FileWriter("FahrraederAusgabe.csv", true));
-				aus.write(fahrrad.gibFahrradZurueck(';'));
+				for(Fahrrad fahrrad:this.fahreader) {
+					aus.write(fahrrad.gibFahrradZurueck(';'));
+				}
 				aus.close();
 		}
 

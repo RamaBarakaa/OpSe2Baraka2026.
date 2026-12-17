@@ -12,6 +12,7 @@ public class Main extends Application {
 		new FahrradControl(primaryStage);
 		Stage fensterStaedtischeEinrichtungen = new Stage();
 		new FahrraederUndZubehoerControl(fensterStaedtischeEinrichtungen);
+		//Liv Devote ,884, Gravelbike,Damen,S,XS
 	}	
 	
 	public static void main(String[] args){
